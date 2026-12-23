@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>魔法杯 ホームページ</title>
+<meta name="description" content="クイズ大会「魔法杯」の参加者向けお知らせページ。2026年12月28日（月）岐阜市ハートフルスクエアーGにて開催。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --surface2:#f2f2f8;
+  --ink:#171740; --muted:#55587a; --line:#d6d7e6;
+  --navy:#171740; --navy2:#23235c; --gold:#171740; --gold-soft:#eef0fa;
+  --accent:#23235c; --accent-ink:#ffffff;
+  --notice-bg:#f2f3fb; --notice-line:#b9bcda;
+  --shadow:0 1px 2px rgba(23,23,64,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#10102a; --surface:#171740; --surface2:#1e1e4e;
+    --ink:#f4f4fb; --muted:#b6b8d4; --line:#38386a;
+    --navy:#f4f4fb; --navy2:#d6d7f0; --gold:#f4f4fb; --gold-soft:#23235c;
+    --accent:#c9cbf2; --accent-ink:#171740;
+    --notice-bg:#1e1e4e; --notice-line:#55558f;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+  line-height:1.75;font-size:16px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--bg);color:var(--ink);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .stars{position:absolute;inset:0;opacity:.5;pointer-events:none;color:var(--ink)}
+.hero-inner{position:relative;padding:52px 0 42px;text-align:center}
+.hero .kicker{letter-spacing:.35em;font-size:12px;font-weight:700;color:var(--gold);margin:0 0 6px;text-indent:.35em}
+.hero h1{
+  font-family:"Noto Serif JP",serif;font-weight:800;
+  font-size:clamp(44px,11vw,72px);letter-spacing:.18em;text-indent:.18em;
+  margin:0;line-height:1.2;
+}
+.hero .rule{width:64px;height:2px;background:var(--gold);margin:18px auto;border:none}
+.hero .when{font-size:clamp(17px,4.6vw,22px);font-weight:700;margin:0}
+.hero .where{font-size:clamp(15px,4vw,18px);color:var(--muted);margin:2px 0 0}
+.hero .countdown{
+  display:inline-block;margin-top:18px;padding:4px 16px;border:1px solid var(--ink);
+  border-radius:999px;font-size:14px;font-weight:700;color:var(--ink);min-height:32px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 20px;
+  border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;
+}
+.btn-x{background:var(--ink);color:var(--bg)}
+.btn-x:hover{opacity:.85}
+.btn-ghost{border:1px solid var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--surface2)}
+.btn svg{flex:none}
+
+/* ---------- Nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:10;background:var(--surface);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;gap:2px}
+.nav a{
+  flex:1 1 0;min-width:0;text-align:center;padding:11px 2px;min-height:44px;
+  color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap;
+}
+.nav a:nth-child(3){flex:1.7 1 0}
+.nav a:nth-child(4){flex:.7 1 0}
+.nav a:nth-child(5){flex:1.15 1 0}
+@media(min-width:640px){.nav a{font-size:14px;padding:11px 10px}}
+.nav a:hover{color:var(--accent)}
+
+/* ---------- Sections ---------- */
+main{padding:8px 0 56px}
+section{margin-top:38px;scroll-margin-top:64px}
+h2{
+  font-family:"Noto Serif JP",serif;font-size:24px;font-weight:800;letter-spacing:.06em;
+  margin:0 0 16px;display:flex;align-items:center;gap:12px;
+}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+h2 .diamond{color:var(--ink);font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* quick facts */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+@media(min-width:640px){.facts{grid-template-columns:repeat(4,1fr)}}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;box-shadow:var(--shadow)}
+.fact .label{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--gold);margin:0}
+.fact .value{font-size:17px;font-weight:900;margin:2px 0 0;line-height:1.45}
+.fact .sub{font-size:13px;color:var(--muted);margin:0}
+
+/* notices */
+.notice-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.notice{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.notice.important{background:var(--notice-bg);border-color:var(--notice-line)}
+.notice time{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.notice .tag{
+  display:inline-block;margin-left:8px;padding:0 8px;border-radius:999px;
+  background:var(--ink);color:var(--bg);font-size:11px;font-weight:900;vertical-align:2px;line-height:20px;
+}
+.notice p{margin:4px 0 0}
+.notice strong{font-weight:900}
+
+/* overview table */
+.overview{padding:6px 20px}
+.overview dl{margin:0}
+.overview .row{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.overview .row:last-child{border-bottom:none}
+.overview dt{font-weight:700;color:var(--muted);font-size:14px;padding-top:1px}
+.overview dd{margin:0;font-weight:500}
+.overview dd .big{font-weight:900;font-size:17px}
+@media(max-width:480px){
+  .overview{padding:4px 16px}
+  .overview .row{grid-template-columns:96px 1fr;gap:8px}
+}
+
+/* timetable */
+.timetable{padding:8px 20px 14px}
+.timetable ol{list-style:none;margin:0;padding:0}
+.timetable li{
+  display:grid;grid-template-columns:84px 18px 1fr;align-items:baseline;gap:6px;
+  padding:11px 0;border-bottom:1px solid var(--line);
+}
+.timetable li:last-of-type{border-bottom:none}
+.timetable time{font-weight:900;font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.timetable .dot{color:var(--gold);font-size:11px;text-align:center}
+.timetable .event{font-weight:700}
+.timetable .note{margin:10px 0 2px;color:var(--muted);font-size:14px}
+@media(max-width:480px){
+  .timetable{padding:6px 16px 12px}
+  .timetable li{grid-template-columns:72px 16px 1fr}
+}
+
+/* format flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.flow li{
+  flex:1 1 104px;background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:10px 8px;text-align:center;box-shadow:var(--shadow);position:relative;
+}
+.flow .r{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--gold);display:block}
+.flow .n{font-weight:900;font-size:14px;line-height:1.4;display:block;margin-top:2px}
+.flow .c{font-size:12px;color:var(--muted);display:block;margin-top:2px;font-variant-numeric:tabular-nums}
+.flow .arrow{align-self:center;flex:0 0 auto;background:none;border:none;box-shadow:none;padding:0;color:var(--muted);font-weight:900}
+@media(max-width:640px){.flow .arrow{display:none}.flow li{flex-basis:30%}}
+
+/* accordions */
+.rounds{display:grid;gap:10px}
+details.round{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+details.round>summary{
+  list-style:none;cursor:pointer;min-height:56px;
+  display:flex;align-items:center;gap:12px;padding:12px 18px;
+}
+details.round>summary::-webkit-details-marker{display:none}
+details.round>summary:hover{background:var(--surface2)}
+.badge{
+  flex:none;font-size:11px;font-weight:900;letter-spacing:.06em;
+  background:var(--surface);color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;padding:5px 9px;line-height:1.3;text-align:center;min-width:64px;
+}
+.summary-text{flex:1;min-width:0}
+.summary-text .title{font-weight:900;font-size:16px;line-height:1.45;display:block}
+.chev{flex:none;color:var(--muted);transition:transform .18s ease;font-size:14px}
+details[open ] .chev{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+.round-body{padding:2px 18px 18px;border-top:1px solid var(--line)}
+.round-body p{margin:12px 0 0}
+.round-body ul{margin:10px 0 0;padding-left:1.3em}
+.round-body li{margin:4px 0}
+.round-body h3{font-size:15px;font-weight:900;margin:20px 0 0;color:var(--accent)}
+.round-body h3:first-child{margin-top:14px}
+.key{
+  background:var(--gold-soft);border-radius:10px;padding:10px 14px;margin-top:14px;font-weight:700;
+}
+.table-scroll{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
+.group-table{border-collapse:collapse;width:100%;min-width:700px;font-size:14px;font-variant-numeric:tabular-nums}
+.group-table th,.group-table td{border:1px solid var(--line);padding:7px 4px;text-align:center;white-space:nowrap}
+.group-table thead th{font-weight:900}
+.group-table .adv-label,.group-table tbody th{
+  position:sticky;left:0;background:var(--surface);font-weight:900;text-align:left;
+  padding-left:12px;padding-right:12px;box-shadow:1px 0 0 var(--line);z-index:1;
+}
+.group-table .adv3{background:var(--surface2)}
+.group-table .adv2{background:var(--gold-soft)}
+.group-table .adv1{background:var(--surface2);opacity:.75}
+.table-note{color:var(--muted);font-size:13px;margin:8px 0 0}
+
+/* common rules */
+.rules{padding:8px 20px 14px}
+.rules ul{margin:8px 0;padding-left:1.3em}
+.rules li{margin:7px 0}
+.rules .warn{font-weight:900}
+@media(max-width:480px){.rules{padding:6px 16px 12px}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:28px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;color:var(--muted);font-size:14px}
+footer .foot-title{font-family:"Noto Serif JP",serif;font-weight:800;font-size:18px;letter-spacing:.14em;color:var(--ink);margin:0}
+footer p{margin:8px 0 0}
+footer a{display:inline-flex;align-items:center;min-height:36px;padding:2px 6px;font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="stars" width="100%" height="100%" aria-hidden="true" preserveAspectRatio="none">
+    <defs>
+      <pattern id="starfield" width="260" height="190" patternUnits="userSpaceOnUse">
+        <path d="M52 26c2.4 11.6 6.4 15.6 18 18-11.6 2.4-15.6 6.4-18 18-2.4-11.6-6.4-15.6-18-18 11.6-2.4 15.6-6.4 18-18z" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".35"/>
+        <path d="M196 118c1.6 7.7 4.3 10.4 12 12-7.7 1.6-10.4 4.3-12 12-1.6-7.7-4.3-10.4-12-12 7.7-1.6 10.4-4.3 12-12z" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+        <path d="M232 34c1 4.8 2.7 6.5 7.5 7.5-4.8 1-6.5 2.7-7.5 7.5-1-4.8-2.7-6.5-7.5-7.5 4.8-1 6.5-2.7 7.5-7.5z" fill="currentColor" opacity=".25"/>
+        <path d="M96 150c.8 3.9 2.1 5.2 6 6-3.9.8-5.2 2.1-6 6-.8-3.9-2.1-5.2-6-6 3.9-.8 5.2-2.1 6-6z" fill="currentColor" opacity=".2"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#starfield)"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <p class="kicker">magic cup</p>
+    <h1>魔法杯</h1>
+    <hr class="rule">
+    <p class="when">2026年12月28日（月）</p>
+    <p class="where">岐阜市 ハートフルスクエアーG</p>
+    <div><span class="countdown" id="countdown">2026年12月28日（月）開催</span></div>
+    <div class="hero-actions">
+      <a class="btn btn-x" href="https://x.com/magiccup_q" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2.1h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H2l7.9-9.1L1.5 2.1h7l4.8 6.4 5.6-6.4zm-1.2 17.8h1.9L7.4 4.1H5.4l12.3 15.8z"/></svg>
+        公式X（@magiccup_q）
+      </a>
+      <a class="btn btn-ghost" href="#notices">お知らせを見る</a>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="ページ内メニュー">
+  <div class="wrap nav-inner">
+    <a href="#notices">お知らせ</a>
+    <a href="#overview">大会概要</a>
+    <a href="#timetable">タイムテーブル</a>
+    <a href="#format">形式</a>
+    <a href="#rules">共通ルール</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <div class="facts" aria-label="要点">
+    <div class="fact">
+      <p class="label">開催日</p>
+      <p class="value">12月28日（月）</p>
+      <p class="sub">2026年</p>
+    </div>
+    <div class="fact">
+      <p class="label">会場</p>
+      <p class="value">ハートフル<br>スクエアーG</p>
+      <p class="sub">岐阜市</p>
+    </div>
+    <div class="fact">
+      <p class="label">参加費</p>
+      <p class="value">500円</p>
+    </div>
+    <div class="fact">
+      <p class="label">持ち物</p>
+      <p class="value">筆記用具</p>
+    </div>
+  </div>
+
+  <!-- お知らせ：新しいものを上に追記してください -->
+  <section id="notices">
+    <h2><span class="diamond">✦</span>お知らせ</h2>
+    <ul class="notice-list">
+      <li class="notice">
+        <time datetime="2026-12-23">2026年12月23日</time>
+        <p><a href="#timetable">タイムテーブル</a>を掲載しました。開場は<strong>10:00</strong>、1st Round開始は<strong>10:30</strong>の予定です。</p>
+      </li>
+      <li class="notice important">
+        <time datetime="2026-12-23">2026年12月23日</time><span class="tag">重要</span>
+        <p>参加費は<strong>500円</strong>、持ち物は<strong>筆記用具</strong>です。</p>
+      </li>
+      <li class="notice">
+        <time datetime="2026-12-21">2026年12月21日</time>
+        <p>エントリーを締め切りました。これ以降のキャンセルは、<a href="https://x.com/magiccup_q" target="_blank" rel="noopener">公式X（@magiccup_q）</a>のDMまでご連絡ください。</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="overview">
+    <h2><span class="diamond">✦</span>大会概要</h2>
+    <div class="card overview">
+      <dl>
+        <div class="row"><dt>大会名</dt><dd><span class="big">魔法杯</span>（クイズ大会）</dd></div>
+        <div class="row"><dt>日時</dt><dd><span class="big">2026年12月28日（月）</span><br>10:00 開場 ／ 10:30 1st Round開始（予定）</dd></div>
+        <div class="row"><dt>会場</dt><dd><span class="big">岐阜市 ハートフルスクエアーG</span></dd></div>
+        <div class="row"><dt>問題傾向</dt><dd>短文基本</dd></div>
+        <div class="row"><dt>参加費</dt><dd><span class="big">500円</span></dd></div>
+        <div class="row"><dt>持ち物</dt><dd><span class="big">筆記用具</span></dd></div>
+        <div class="row"><dt>定員</dt><dd>70名（エントリーは締切済みです）</dd></div>
+        <div class="row"><dt>キャンセル</dt><dd><a href="https://x.com/magiccup_q" target="_blank" rel="noopener">公式X（@magiccup_q）</a>のDMまでご連絡ください</dd></div>
+        <div class="row"><dt>公式X</dt><dd><a href="https://x.com/magiccup_q" target="_blank" rel="noopener">@magiccup_q</a></dd></div>
+        <div class="row"><dt>企画書</dt><dd><a href="https://drive.google.com/file/d/1Mn8bHRbbPuyE4JqE5h658RJtIIKGHEoP/view?usp=drivesdk" target="_blank" rel="noopener">企画書（PDF）</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="timetable">
+    <h2><span class="diamond">✦</span>タイムテーブル</h2>
+    <div class="card timetable">
+      <ol>
+        <li><time datetime="10:00">10:00</time><span class="dot" aria-hidden="true">✦</span><span class="event">開場</span></li>
+        <li><time datetime="10:30">10:30</time><span class="dot" aria-hidden="true">✦</span><span class="event">1st Round開始</span></li>
+        <li><time datetime="11:00">11:00</time><span class="dot" aria-hidden="true">✦</span><span class="event">昼休憩</span></li>
+        <li><time datetime="13:00">13:00</time><span class="dot" aria-hidden="true">✦</span><span class="event">ターンオーバー</span></li>
+        <li><time datetime="18:00">18:00</time><span class="dot" aria-hidden="true">✦</span><span class="event">終了</span></li>
+      </ol>
+      <p class="note">時間は前後する可能性があります。</p>
+    </div>
+  </section>
+
+  <section id="format">
+    <h2><span class="diamond">✦</span>大会形式</h2>
+
+    <ul class="flow" aria-label="ラウンドの流れ">
+      <li><span class="r">1st Round</span><span class="n">ペーパー</span><span class="c">ALL → ALL</span></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li><span class="r">2nd Round</span><span class="n">adv付き5○2×</span><span class="c">70名 → 30名</span></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li><span class="r">3rd Round</span><span class="n">コース別</span><span class="c">30名 → 12名</span></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li><span class="r">Extra Round</span><span class="n">敗者復活</span><span class="c">Losers → 1名</span></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li><span class="r">Semi-Final</span><span class="n">2 Phase</span><span class="c">13名 → 3名</span></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li><span class="r">Final</span><span class="n">10○4×</span><span class="c">3名 → 優勝</span></li>
+    </ul>
+
+    <div class="rounds">
+
+      <details class="round" open>
+        <summary>
+          <span class="badge">1st<br>Round</span>
+          <span class="summary-text">
+            <span class="title">ペーパークイズ【ALL → ALL】</span>
+          </span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="round-body">
+          <ul>
+            <li>1問1点・全100問に加え、近似値クイズ1問。制限時間は20分です。</li>
+            <li>順位は、合計得点 → 前半50問の得点 → 近似値誤差の小ささ → エントリー順、の順で決まります。</li>
+          </ul>
+          <p class="key">参加者全員が2nd Roundへ進出します。1st Roundの順位は、2nd Roundの初期○や組分け、その後の順位判定に使われます。</p>
+        </div>
+      </details>
+
+      <details class="round">
+        <summary>
+          <span class="badge">2nd<br>Round</span>
+          <span class="summary-text">
+            <span class="title">adv付き5○2×【(14 → 6) × 5】</span>
+          </span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="round-body">
+          <ul>
+            <li>1st Roundの順位をもとに、14名ずつ5組に分かれて行います。組分けと初期○（Adv.）は下の表のとおりです。</li>
+            <li>正解で+1○、誤答で+1×。<strong>5○で勝ち抜け、2×で失格</strong>です。限定問題数は40問です。</li>
+            <li>限定問題数終了後の順位は、○の多さ → ×の少なさ → 1st Roundの順位、の順で決まります。</li>
+          </ul>
+          <h3>組分けと初期○（Adv.）</h3>
+          <div class="table-scroll">
+            <table class="group-table">
+              <thead>
+                <tr><th class="adv-label" scope="col">Adv.</th><th class="adv3" colspan="1">3○</th><th class="adv2" colspan="2">2○</th><th class="adv1" colspan="3">1○</th><th colspan="8">0○</th></tr>
+              </thead>
+              <tbody>
+              <tr><th scope="row">Group 1</th><td>1st</td><td>6th</td><td>11th</td><td>16th</td><td>21st</td><td>26th</td><td>31st</td><td>36th</td><td>41st</td><td>46th</td><td>51st</td><td>56th</td><td>61st</td><td>66th</td></tr>
+              <tr><th scope="row">Group 2</th><td>2nd</td><td>7th</td><td>12th</td><td>17th</td><td>22nd</td><td>27th</td><td>32nd</td><td>37th</td><td>42nd</td><td>47th</td><td>52nd</td><td>57th</td><td>62nd</td><td>67th</td></tr>
+              <tr><th scope="row">Group 3</th><td>3rd</td><td>8th</td><td>13th</td><td>18th</td><td>23rd</td><td>28th</td><td>33rd</td><td>38th</td><td>43rd</td><td>48th</td><td>53rd</td><td>58th</td><td>63rd</td><td>68th</td></tr>
+              <tr><th scope="row">Group 4</th><td>4th</td><td>9th</td><td>14th</td><td>19th</td><td>24th</td><td>29th</td><td>34th</td><td>39th</td><td>44th</td><td>49th</td><td>54th</td><td>59th</td><td>64th</td><td>69th</td></tr>
+              <tr><th scope="row">Group 5</th><td>5th</td><td>10th</td><td>15th</td><td>20th</td><td>25th</td><td>30th</td><td>35th</td><td>40th</td><td>45th</td><td>50th</td><td>55th</td><td>60th</td><td>65th</td><td>70th</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">表中の数字は1st Roundの順位です。</p>
+        </div>
+      </details>
+
+      <details class="round">
+        <summary>
+          <span class="badge">3rd<br>Round</span>
+          <span class="summary-text">
+            <span class="title">コース別クイズ【(10 → 4) × 3】</span>
+          </span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="round-body">
+          <p>2nd Roundを勝ち抜けた30名が、10名ずつ3つのコースに分かれます。コース選択は、2nd Roundの勝ち抜け順位 → 1st Roundの順位の順に並び、コースAから順に行います（10カウント後、プレートを掲げている参加者から上位10人を組み分けし、足りない場合は下位から招集します）。限定問題数は40問です。</p>
+
+          <h3>コースA「7by7」</h3>
+          <ul>
+            <li>x = 0、y = 7 で開始。正解で x が+1、誤答で y が−1 されます。</li>
+            <li><strong>xy ≧ 49 で勝ち抜け、y ≦ 3 で失格</strong>です。</li>
+            <li>終了後の順位は、xyの大きさ → 1st Roundの順位、の順で決まります。</li>
+          </ul>
+
+          <h3>コースB「7up-down」</h3>
+          <ul>
+            <li>正解で1○、誤答で1×が付き、○は0に戻ります。</li>
+            <li><strong>7○で勝ち抜け、2×で失格</strong>です。</li>
+            <li>終了後の順位は、○の多さ → 1st Roundの順位、の順で決まります。</li>
+          </ul>
+
+          <h3>コースC「7○3×」</h3>
+          <ul>
+            <li>正解で1○、誤答で1×が付きます。</li>
+            <li><strong>7○で勝ち抜け、3×で失格</strong>です。</li>
+            <li>終了後の順位は、○の多さ → ×の少なさ → 1st Roundの順位、の順で決まります。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="round">
+        <summary>
+          <span class="badge">Extra<br>Round</span>
+          <span class="summary-text">
+            <span class="title">2step式【Losers → 1】</span>
+          </span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="round-body">
+          <h3>Step1「10問筆記クイズ」【Losers → Max8】</h3>
+          <ul>
+            <li>1問1点・全10問。問題の表示と2回の読み上げの後、10カウントが取られます。</li>
+            <li>全問終了まで、前の問題に戻って記入できます。</li>
+            <li>終了後に全員が起立し、得点の低い者から着席していきます。起立者が2〜8名になった時点で、その参加者がStep2へ進みます。起立者が1名の場合はその者が勝者となり、Step2は行いません。</li>
+            <li>9名以上から同時に全員が脱落して0名となった場合は、直前の問題で残っていた参加者のうち1st Round順位の上位8名でStep2を行います。9名以上が10点の場合も、1st Round順位の上位8名でStep2を行います。</li>
+          </ul>
+
+          <h3>Step2「4○1×」【Max8 → 1】</h3>
+          <ul>
+            <li>正解で1○、誤答で1×が付きます。<strong>4○で勝ち抜け、1×で失格</strong>です。限定問題数は20問です。</li>
+            <li>終了後の順位は、○の多さ → 1st Roundの順位、の順で決まります。上位1名がSemi-Finalへ進出します。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="round">
+        <summary>
+          <span class="badge">Semi-<br>Final</span>
+          <span class="summary-text">
+            <span class="title">2 Phase【13 → 3】</span>
+          </span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="round-body">
+          <h3>Phase1「20Attack Survival」【13 → Max10】</h3>
+          <ul>
+            <li>初期得点は20点。正解すると自分以外の全員が−1点、誤答すると自分が−2点されます。<strong>0点以下で失格</strong>です。</li>
+            <li>残り10名以下になったらPhase2へ移ります。</li>
+            <li>残り3名以下になった場合は、その参加者がFinalへ進出し、Phase2は行いません。</li>
+            <li>残り2名以下になった場合は、その参加者がFinalへ進出します。あわせて、直前の問題で残っていた参加者（勝ち抜け2名を除く）が8名以下ならその全員、9名以上なら残り得点 → 1st Roundの順位で上位10名がPhase2へ進みます。</li>
+            <li>限定問題数が終了した場合はPhase2を行わず、残り得点 → 1st Roundの順位で上位3名がFinalへ進出します。</li>
+          </ul>
+
+          <h3>Phase2「adv付きNew York」</h3>
+          <ul>
+            <li>Phase1の残り得点が初期アドバンテージとなります。正解で+1点、誤答で−1点です。</li>
+            <li>限定問題数終了後は、得点 → 1st Roundの順位で順位を決め、Phase1からの進出者と合計3名になるよう上位がFinalへ進出します。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="round">
+        <summary>
+          <span class="badge">Final<br>Round</span>
+          <span class="summary-text">
+            <span class="title">10○4×【3 → 1】</span>
+          </span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="round-body">
+          <ul>
+            <li>正解で1○、誤答で1×が付きます。<strong>10○で勝ち抜け、4×で失格</strong>です。限定問題数は50問です。</li>
+            <li>終了後の順位は、○の多さ → ×の少なさ → 1st Roundの順位、の順で決まります。</li>
+          </ul>
+          <p class="key">勝者が、魔法杯の優勝者となります。</p>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2><span class="diamond">✦</span>共通ルール</h2>
+    <div class="card rules">
+      <ul>
+        <li>シンキングタイムはボタン押下後<strong>5カウント</strong>、スルーカウントは読み切り後<strong>3カウント</strong>です。</li>
+        <li>シンキング終了のブザーと同時の解答は誤答、スルーブザーと同時のボタンは無効となります。</li>
+        <li>早押しはすべて<strong>シングルチャンス</strong>です。</li>
+        <li>解答が聞こえなかった場合は、判定者が「聞こえませんでした」とコールして再び5カウントを取ります。同じ解答を、大きな声ではっきり答えてください。</li>
+        <li>非常に惜しい解答の場合は「もう一度」とコールして再び5カウントを取ります（別の解答も可、1問につき1回まで）。</li>
+        <li>正解の初めの部分のみと判定された場合は「カウントを続行します」と言ってカウントを続けます。その間に続きを答えることができます。</li>
+        <li>東洋人名は原則フルネームで答えてください（固有名詞化した通称・四股名を除く）。西洋人名は原則ファミリーネームのみで構いません（ファーストネームを問う問題を除く）。</li>
+        <li>複数の物から1つを答える問題ですべてを解答した場合は、問題文と同じ順序の場合のみ正解となります。</li>
+        <li>広義と狭義を同時に解答した場合は、狭義とみなします。</li>
+        <li>抗議は「その問題の3問先の問題を読み始める」または「その組の終了が宣言される」まで受け付けます。</li>
+        <li class="warn">不正が発覚した場合は、1000 ×（1st Roundの得点）円の罰金となります。</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-title">魔法杯</p>
+    <p>2026年12月28日（月）／ 岐阜市 ハートフルスクエアーG</p>
+    <p>
+      <a href="https://x.com/magiccup_q" target="_blank" rel="noopener">公式X（@magiccup_q）</a>
+      ・
+      <a href="https://drive.google.com/file/d/1Mn8bHRbbPuyE4JqE5h658RJtIIKGHEoP/view?usp=drivesdk" target="_blank" rel="noopener">企画書（PDF）</a>
+    </p>
+    <p>キャンセルのご連絡は公式XのDMまでお願いします。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var el = document.getElementById('countdown');
+  if(!el) return;
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var day = new Date(2026, 11, 28); // 2026-12-28
+  var diff = Math.round((day - today) / 86400000);
+  if(diff > 1) el.textContent = '開催まであと ' + diff + ' 日';
+  else if(diff === 1) el.textContent = '明日開催です';
+  else if(diff === 0) el.textContent = '本日開催です';
+  else el.textContent = '2026年12月28日（月）開催';
+})();
+</script>
+</body>
+</html>
