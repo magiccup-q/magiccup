@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>魔法杯 ホームページ</title>
+<meta name="description" content="クイズ大会「魔法杯」の参加者向けお知らせページ。2026年12月28日（月）岐阜市ハートフルスクエアーGにて開催。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --surface2:#f2f2f8;
+  --ink:#171740; --muted:#55587a; --line:#d6d7e6;
+  --navy:#171740; --navy2:#23235c; --gold:#171740; --gold-soft:#eef0fa;
+  --accent:#23235c; --accent-ink:#ffffff;
+  --notice-bg:#f2f3fb; --notice-line:#b9bcda;
+  --shadow:0 1px 2px rgba(23,23,64,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#10102a; --surface:#171740; --surface2:#1e1e4e;
+    --ink:#f4f4fb; --muted:#b6b8d4; --line:#38386a;
+    --navy:#f4f4fb; --navy2:#d6d7f0; --gold:#f4f4fb; --gold-soft:#23235c;
+    --accent:#c9cbf2; --accent-ink:#171740;
+    --notice-bg:#1e1e4e; --notice-line:#55558f;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+  line-height:1.75;font-size:16px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--bg);color:var(--ink);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .stars{position:absolute;inset:0;opacity:.5;pointer-events:none;color:var(--ink)}
+.hero-inner{position:relative;padding:52px 0 42px;text-align:center}
+.hero .kicker{letter-spacing:.35em;font-size:12px;font-weight:700;color:var(--gold);margin:0 0 6px;text-indent:.35em}
+.hero h1{
+  font-family:"Noto Serif JP",serif;font-weight:800;
+  font-size:clamp(44px,11vw,72px);letter-spacing:.18em;text-indent:.18em;
+  margin:0;line-height:1.2;
+}
+.hero .rule{width:64px;height:2px;background:var(--gold);margin:18px auto;border:none}
+.hero .when{font-size:clamp(17px,4.6vw,22px);font-weight:700;margin:0}
+.hero .where{font-size:clamp(15px,4vw,18px);color:var(--muted);margin:2px 0 0}
+.hero .countdown{
+  display:inline-block;margin-top:18px;padding:4px 16px;border:1px solid var(--ink);
+  border-radius:999px;font-size:14px;font-weight:700;color:var(--ink);min-height:32px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 20px;
+  border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;
+}
+.btn-x{background:var(--ink);color:var(--bg)}
+.btn-x:hover{opacity:.85}
+.btn-ghost{border:1px solid var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--surface2)}
+.btn svg{flex:none}
+
+/* ---------- Nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:10;background:var(--surface);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
+.nav a{
+  flex:1 1 auto;text-align:center;padding:11px 2px;min-height:44px;
+  color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap;
+}
+@media(min-width:640px){.nav a{font-size:14px;padding:11px 10px}}
+.nav a:hover{color:var(--accent)}
+
+/* ---------- Sections ---------- */
+main{padding:8px 0 56px}
+section{margin-top:38px;scroll-margin-top:64px}
+h2{
+  font-family:"Noto Serif JP",serif;font-size:24px;font-weight:800;letter-spacing:.06em;
+  margin:0 0 16px;display:flex;align-items:center;gap:12px;
+}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+h2 .diamond{color:var(--ink);font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* quick facts */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+@media(min-width:640px){.facts{grid-template-columns:repeat(4,1fr)}}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;box-shadow:var(--shadow)}
+.fact .label{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--gold);margin:0}
+.fact .value{font-size:17px;font-weight:900;margin:2px 0 0;line-height:1.45}
+.fact .sub{font-size:13px;color:var(--muted);margin:0}
+
+/* notices */
+.notice-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.notice{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.notice.important{background:var(--notice-bg);border-color:var(--notice-line)}
+.notice time{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.notice .tag{
+  display:inline-block;margin-left:8px;padding:0 8px;border-radius:999px;
+  background:var(--ink);color:var(--bg);font-size:11px;font-weight:900;vertical-align:2px;line-height:20px;
+}
+.notice p{margin:4px 0 0}
+.notice strong{font-weight:900}
+
+/* overview table */
+.overview{padding:6px 20px}
+.overview dl{margin:0}
+.overview .row{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.overview .row:last-child{border-bottom:none}
+.overview dt{font-weight:700;color:var(--muted);font-size:14px;padding-top:1px}
+.overview dd{margin:0;font-weight:500}
+.overview dd .big{font-weight:900;font-size:17px}
+@media(max-width:480px){
+  .overview{padding:4px 16px}
+  .overview .row{grid-template-columns:96px 1fr;gap:8px}
+}
+
+
+/* venue map */
+.venue{padding:18px}
+.venue p{margin:0 0 14px}
+.venue-map{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.venue-map svg{display:block;width:100%;height:auto}
+.venue .map-note{margin:12px 0 0;color:var(--muted);font-size:14px}
+@media(max-width:480px){.venue{padding:14px}}
+
+
+/* seating chart */
+.seats{padding:18px}
+.seats>p{margin:0 0 8px}
+.seat-room{margin-top:26px}
+.seat-room h3{font-size:20px;font-weight:900;margin:0}
+.seat-count{color:var(--muted);font-size:14px;margin:2px 0 12px}
+.stage{background:var(--ink);color:var(--bg);text-align:center;font-weight:800;border-radius:8px;padding:9px;margin-bottom:14px;letter-spacing:.2em;text-indent:.2em}
+.seat-grid{display:grid;grid-template-columns:52px 1fr 1fr 1fr;gap:10px 14px;align-items:center}
+.seat-col{text-align:center;font-weight:900;color:var(--accent)}
+.seat-rowlabel{font-size:13px;font-weight:700;color:var(--muted);text-align:right}
+.seat-group{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:6px}
+.seat{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:8px;background:#4b44c6;color:#fff;font-weight:900;font-size:20px;font-variant-numeric:tabular-nums}
+.seat.empty{background:#e3e1d8}
+.seat-legend{margin:20px 0 0;color:var(--muted);font-size:14px}
+.legend-seat,.legend-empty{display:inline-block;width:22px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.legend-seat{background:#4b44c6}
+.legend-empty{background:#e3e1d8;margin-left:14px}
+@media(max-width:560px){
+  .seats{padding:14px}
+  .seat-grid{grid-template-columns:40px 1fr 1fr 1fr;gap:8px 7px}
+  .seat-group{gap:4px;padding:4px}
+  .seat{min-height:42px;font-size:16px;border-radius:6px}
+  .seat-rowlabel{font-size:11px}
+}
+
+
+/* entry list */
+.entries{padding:18px}
+.entries>p{margin:0 0 12px}
+#entry-search{width:100%;box-sizing:border-box;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);font-size:15px;margin-bottom:14px}
+.entry-table-wrap{overflow-x:auto}
+.entry-table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.entry-table th,.entry-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.entry-table th{background:var(--surface2);font-weight:800;white-space:nowrap}
+.entry-no{font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.entry-name{font-weight:700;white-space:nowrap}
+.entry-count{color:var(--muted);font-size:14px;margin:12px 0 0}
+
+
+.entry-details summary{cursor:pointer;font-weight:800;color:var(--accent);padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);list-style:none;text-align:center}
+.entry-details summary::-webkit-details-marker{display:none}
+.entry-details[open] summary{margin-bottom:14px}
+@media(max-width:560px){nav a{font-size:12px;padding:6px 7px}}
+
+/* timetable */
+.timetable{padding:8px 20px 14px}
+.timetable ol{list-style:none;margin:0;padding:0}
+.timetable li{
+  display:grid;grid-template-columns:84px 18px 1fr;align-items:baseline;gap:6px;
+  padding:11px 0;border-bottom:1px solid var(--line);
+}
+.timetable li:last-of-type{border-bottom:none}
+.timetable time{font-weight:900;font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.timetable .dot{color:var(--gold);font-size:11px;text-align:center}
+.timetable .event{font-weight:700}
+.timetable .note{margin:10px 0 2px;color:var(--muted);font-size:14px}
+@media(max-width:480px){
+  .timetable{padding:6px 16px 12px}
+  .timetable li{grid-template-columns:72px 16px 1fr}
+}
+
+/* format flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.flow li{
+  flex:1 1 104px;background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:10px 8px;text-align:center;box-shadow:var(--shadow);position:relative;
+}
+.flow .r{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--gold);display:block}
+.flow .n{font-weight:900;font-size:14px;line-height:1.4;display:block;margin-top:2px}
+.flow .c{font-size:12px;color:var(--muted);display:block;margin-top:2px;font-variant-numeric:tabular-nums}
+.flow .arrow{align-self:center;flex:0 0 auto;background:none;border:none;box-shadow:none;padding:0;color:var(--muted);font-weight:900}
+@media(max-width:640px){.flow .arrow{display:none}.flow li{flex-basis:30%}}
+
+/* accordions */
+.rounds{display:grid;gap:10px}
+details.round{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+details.round>summary{
+  list-style:none;cursor:pointer;min-height:56px;
+  display:flex;align-items:center;gap:12px;padding:12px 18px;
+}
+details.round>summary::-webkit-details-marker{display:none}
+details.round>summary:hover{background:var(--surface2)}
+.badge{
+  flex:none;font-size:11px;font-weight:900;letter-spacing:.06em;
+  background:var(--surface);color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;padding:5px 9px;line-height:1.3;text-align:center;min-width:64px;
+}
+.summary-text{flex:1;min-width:0}
+.summary-text .title{font-weight:900;font-size:16px;line-height:1.45;display:block}
+.chev{flex:none;color:var(--muted);transition:transform .18s ease;font-size:14px}
+details[open ] .chev{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+.round-body{padding:2px 18px 18px;border-top:1px solid var(--line)}
+.round-body p{margin:12px 0 0}
+.round-body ul{margin:10px 0 0;padding-left:1.3em}
+.round-body li{margin:4px 0}
+.round-body h3{font-size:15px;font-weight:900;margin:20px 0 0;color:var(--accent)}
+.round-body h3:first-child{margin-top:14px}
+.key{
+  background:var(--gold-soft);border-radius:10px;padding:10px 14px;margin-top:14px;font-weight:700;
+}
+.table-scroll{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
+.group-table{border-collapse:collapse;width:100%;min-width:700px;font-size:14px;font-variant-numeric:tabular-nums}
+.group-table th,.group-table td{border:1px solid var(--line);padding:7px 4px;text-align:center;white-space:nowrap}
+.group-table thead th{font-weight:900}
+.group-table .adv-label,.group-table tbody th{
+  position:sticky;left:0;background:var(--surface);font-weight:900;text-align:left;
+  padding-left:12px;padding-right:12px;box-shadow:1px 0 0 var(--line);z-index:1;
+}
+.group-table .adv3{background:var(--surface2)}
+.group-table .adv2{background:var(--gold-soft)}
+.group-table .adv1{background:var(--surface2);opacity:.75}
+.table-note{color:var(--muted);font-size:13px;margin:8px 0 0}
+
+/* common rules */
+.rules{padding:8px 20px 14px}
+.rules ul{margin:8px 0;padding-left:1.3em}
+.rules li{margin:7px 0}
+.rules .warn{font-weight:900}
+@media(max-width:480px){.rules{padding:6px 16px 12px}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:28px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;color:var(--muted);font-size:14px}
+footer .foot-title{font-family:"Noto Serif JP",serif;font-weight:800;font-size:18px;letter-spacing:.14em;color:var(--ink);margin:0}
+footer p{margin:8px 0 0}
+footer a{display:inline-flex;align-items:center;min-height:36px;padding:2px 6px;font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="stars" width="100%" height="100%" aria-hidden="true" preserveAspectRatio="none">
+    <defs>
+      <pattern id="starfield" width="260" height="190" patternUnits="userSpaceOnUse">
+        <path d="M52 26c2.4 11.6 6.4 15.6 18 18-11.6 2.4-15.6 6.4-18 18-2.4-11.6-6.4-15.6-18-18 11.6-2.4 15.6-6.4 18-18z" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".35"/>
+        <path d="M196 118c1.6 7.7 4.3 10.4 12 12-7.7 1.6-10.4 4.3-12 12-1.6-7.7-4.3-10.4-12-12 7.7-1.6 10.4-4.3 12-12z" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".3"/>
+        <path d="M232 34c1 4.8 2.7 6.5 7.5 7.5-4.8 1-6.5 2.7-7.5 7.5-1-4.8-2.7-6.5-7.5-7.5 4.8-1 6.5-2.7 7.5-7.5z" fill="currentColor" opacity=".25"/>
+        <path d="M96 150c.8 3.9 2.1 5.2 6 6-3.9.8-5.2 2.1-6 6-.8-3.9-2.1-5.2-6-6 3.9-.8 5.2-2.1 6-6z" fill="currentColor" opacity=".2"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#starfield)"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <p class="kicker">magic cup</p>
+    <h1>魔法杯</h1>
+    <hr class="rule">
+    <p class="when">2026年12月28日（月）</p>
+    <p class="where">岐阜市 ハートフルスクエアーG</p>
+    <div><span class="countdown" id="countdown">2026年12月28日（月）開催</span></div>
+    <div class="hero-actions">
+      <a class="btn btn-x" href="https://x.com/magiccup_q" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2.1h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H2l7.9-9.1L1.5 2.1h7l4.8 6.4 5.6-6.4zm-1.2 17.8h1.9L7.4 4.1H5.4l12.3 15.8z"/></svg>
+        公式X（@magiccup_q）
+      </a>
+      <a class="btn btn-ghost" href="#notices">お知らせを見る</a>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="ページ内メニュー">
+  <div class="wrap nav-inner">
+    <a href="#notices">お知らせ</a>
+    <a href="#overview">大会概要</a>
+    <a href="#seats">座席表</a>
+    <a href="#entries">エントリー</a>
+    <a href="#timetable">タイムテーブル</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <div class="facts" aria-label="要点">
+    <div class="fact">
+      <p class="label">開催日</p>
+      <p class="value">12月28日（月）</p>
+      <p class="sub">2026年</p>
+    </div>
+    <div class="fact">
+      <p class="label">会場</p>
+      <p class="value">ハートフル<br>スクエアーG</p>
+      <p class="sub">岐阜市・2階</p>
+    </div>
+    <div class="fact">
+      <p class="label">参加費</p>
+      <p class="value">500円</p>
+    </div>
+    <div class="fact">
+      <p class="label">持ち物</p>
+      <p class="value">筆記用具</p>
+    </div>
+  </div>
+
+  <!-- お知らせ：新しいものを上に追記してください -->
+  <section id="notices">
+    <h2><span class="diamond">✦</span>お知らせ</h2>
+    <ul class="notice-list">
+      <li class="notice important">
+        <time datetime="2026-12-24">2026年12月24日</time><span class="tag">重要</span>
+        <p>1st Roundは<strong>指定席</strong>です。<a href="#seats">座席表</a>を掲載しましたので、<a href="#entries">エントリーリスト</a>でご自身のエントリーナンバーをご確認ください。</p>
+      </li>
+      <li class="notice important">
+        <time datetime="2026-12-23">2026年12月23日</time><span class="tag">重要</span>
+        <p>使用する部屋は、2階の<strong>研修室50</strong>と<strong>中研修室</strong>です。場所は<a href="#venue">会場案内</a>の地図をご確認ください。</p>
+      </li>
+      <li class="notice">
+        <time datetime="2026-12-23">2026年12月23日</time>
+        <p><a href="#timetable">タイムテーブル</a>を掲載しました。開場は<strong>10:00</strong>、1st Round開始は<strong>10:30</strong>の予定です。</p>
+      </li>
+      <li class="notice important">
+        <time datetime="2026-12-23">2026年12月23日</time><span class="tag">重要</span>
+        <p>参加費は<strong>500円</strong>、持ち物は<strong>筆記用具</strong>です。</p>
+      </li>
+      <li class="notice">
+        <time datetime="2026-12-21">2026年12月21日</time>
+        <p>エントリーを締め切りました。これ以降のキャンセルは、<a href="https://x.com/magiccup_q" target="_blank" rel="noopener">公式X（@magiccup_q）</a>のDMまでご連絡ください。</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="overview">
+    <h2><span class="diamond">✦</span>大会概要</h2>
+    <div class="card overview">
+      <dl>
+        <div class="row"><dt>大会名</dt><dd><span class="big">魔法杯</span></dd></div>
+        <div class="row"><dt>日時</dt><dd><span class="big">2026年12月28日（月）</span><br>10:00 開場 ／ 10:30 1st Round開始（予定）</dd></div>
+        <div class="row"><dt>会場</dt><dd><span class="big">岐阜市 ハートフルスクエアーG</span><br>2階 研修室50・中研修室（<a href="#venue">会場案内</a>）</dd></div>
+        <div class="row"><dt>問題傾向</dt><dd>短文基本</dd></div>
+        <div class="row"><dt>参加費</dt><dd><span class="big">500円</span></dd></div>
+        <div class="row"><dt>持ち物</dt><dd><span class="big">筆記用具</span></dd></div>
+        <div class="row"><dt>定員</dt><dd>70名（エントリーは締切済みです）</dd></div>
+        <div class="row"><dt>キャンセル</dt><dd><a href="https://x.com/magiccup_q" target="_blank" rel="noopener">公式X（@magiccup_q）</a>のDMまでご連絡ください</dd></div>
+        <div class="row"><dt>公式X</dt><dd><a href="https://x.com/magiccup_q" target="_blank" rel="noopener">@magiccup_q</a></dd></div>
+        <div class="row"><dt>企画書</dt><dd><a href="https://drive.google.com/file/d/1Mn8bHRbbPuyE4JqE5h658RJtIIKGHEoP/view?usp=drivesdk" target="_blank" rel="noopener">企画書（PDF）</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+
+  <section id="venue">
+    <h2><span class="diamond">✦</span>会場案内</h2>
+    <div class="card venue">
+      <p>使用する部屋は、2階の<strong>研修室50</strong>（出入口の近く）と<strong>中研修室</strong>（総合事務所の右隣）です。</p>
+      <div class="venue-map">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 596" role="img" aria-labelledby="mapTitle mapDesc" font-family="'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+  <title id="mapTitle">ハートフルスクエアーG 2階 案内図</title>
+  <desc id="mapDesc">使用する部屋は、出入口の近くにある研修室50と、総合事務所の右隣、大研修室の左隣にある中研修室です。</desc>
+  <rect x="0" y="0" width="1140" height="596" fill="#ffffff"/>
+  <text x="34" y="62" font-size="46" font-weight="800" fill="#171740">2F</text>
+  <text x="126" y="56" font-size="20" font-weight="700" fill="#171740">ハートフルスクエアーG</text>
+  <rect x="700" y="30" width="28" height="28" rx="5" fill="#23235c"/>
+  <text x="738" y="52" font-size="17" font-weight="700" fill="#171740">使用する部屋</text>
+  <path d="M900 44 H952" stroke="#c0392b" stroke-width="4" stroke-dasharray="8 6"/>
+  <text x="962" y="52" font-size="17" fill="#171740">出入口からの目安</text>
+
+  <!-- building outline -->
+  <polygon points="168,118 1102,92 1112,548 196,572" fill="#f7f7fb" stroke="#aab0d4" stroke-width="3"/>
+
+  <!-- top row -->
+  <g stroke="#ffffff" stroke-width="4">
+    <rect x="196" y="128" width="92" height="52" fill="#e7ddf2"/>
+    <rect x="196" y="180" width="92" height="52" fill="#e7ddf2"/>
+    <rect x="176" y="232" width="128" height="74" fill="#e7ddf2"/>
+    <rect x="302" y="124" width="128" height="112" fill="#e7ddf2"/>
+    <rect x="444" y="120" width="168" height="116" fill="#f4f1cf"/>
+    <rect x="626" y="116" width="154" height="122" fill="#23235c"/>
+    <rect x="794" y="112" width="176" height="126" fill="#f4f1cf"/>
+    <rect x="984" y="110" width="52" height="128" fill="#e7ddf2"/>
+    <rect x="1048" y="108" width="54" height="168" fill="#f4f1cf"/>
+  </g>
+  <g text-anchor="middle" fill="#171740" font-size="17">
+    <text x="242" y="161">和室1</text>
+    <text x="242" y="213">和室2</text>
+    <text x="240" y="276" font-size="15">ハートフルカフェ</text>
+    <text x="366" y="168" font-size="22">♂　♀</text>
+    <text x="366" y="202" font-weight="700">WC</text>
+    <text x="528" y="186" font-size="19">総合事務所</text>
+    <text x="882" y="183" font-size="20">大研修室</text>
+    <text x="1010" y="168" font-size="15">♂♀</text>
+    <text x="1010" y="196" font-weight="700" font-size="15">WC</text>
+    <text x="1075" y="200" font-weight="800">EV</text>
+  </g>
+  <text x="703" y="168" text-anchor="middle" font-size="27" font-weight="900" fill="#ffffff">中研修室</text>
+  <text x="703" y="202" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">✦ 使用</text>
+
+  <!-- corridor between top and middle -->
+  <rect x="310" y="238" width="728" height="24" fill="#ffffff"/>
+  <text x="520" y="256" font-size="13" fill="#8a8db0">通路</text>
+
+  <!-- entrance hall -->
+  <rect x="176" y="314" width="128" height="86" fill="#ffffff" stroke="#d6d7e6" stroke-width="2"/>
+  <text x="240" y="362" text-anchor="middle" font-size="17" font-weight="800" fill="#171740">出入口</text>
+  <text x="26" y="330" font-size="16" font-weight="700" fill="#171740">JR岐阜駅</text>
+  <text x="52" y="354" font-size="16" font-weight="700" fill="#171740">方面</text>
+  <path d="M24 382 H158" stroke="#c0392b" stroke-width="6" fill="none"/>
+  <path d="M164 382 l-22 -12 v24 z" fill="#c0392b"/>
+
+  <!-- middle row -->
+  <g stroke="#ffffff" stroke-width="4">
+    <rect x="318" y="266" width="168" height="128" fill="#f4f1cf"/>
+    <rect x="492" y="266" width="34" height="128" fill="#efe8bd"/>
+    <rect x="532" y="266" width="116" height="128" fill="#f4f1cf"/>
+    <rect x="654" y="266" width="132" height="128" fill="#f4f1cf"/>
+    <rect x="792" y="266" width="54" height="128" fill="#f4f1cf"/>
+    <rect x="852" y="246" width="134" height="214" fill="#cfe0f2"/>
+    <rect x="994" y="284" width="108" height="112" fill="#f4f1cf"/>
+  </g>
+  <g text-anchor="middle" fill="#171740" font-size="17">
+    <text x="402" y="338" font-size="19">交流サロン</text>
+    <text x="509" y="338" font-size="14" writing-mode="vertical-rl">ステージ</text>
+    <text x="590" y="326">パソコン</text>
+    <text x="590" y="352">ルーム</text>
+    <text x="720" y="314">生涯学習・</text>
+    <text x="720" y="340">ボランティア</text>
+    <text x="720" y="366">相談コーナー</text>
+    <text x="819" y="338" font-weight="800">EV</text>
+    <text x="919" y="286" font-size="15">小スタジオ1</text>
+    <text x="919" y="310" font-size="15">小スタジオ2</text>
+    <text x="919" y="376" font-size="20">吹　抜</text>
+    <text x="1048" y="348" font-size="16">音楽スタジオ</text>
+  </g>
+
+  <!-- corridor above bottom row -->
+  <rect x="196" y="398" width="906" height="22" fill="#ffffff"/>
+  <text x="560" y="415" font-size="13" fill="#8a8db0">通路</text>
+
+  <!-- bottom row -->
+  <g stroke="#ffffff" stroke-width="4">
+    <rect x="196" y="424" width="142" height="132" fill="#23235c"/>
+    <rect x="344" y="424" width="102" height="132" fill="#f4f1cf"/>
+    <rect x="452" y="424" width="164" height="132" fill="#f4f1cf"/>
+    <rect x="622" y="424" width="102" height="132" fill="#f4f1cf"/>
+    <rect x="730" y="424" width="116" height="132" fill="#f4f1cf"/>
+    <rect x="852" y="464" width="134" height="92" fill="#eef3fa"/>
+    <rect x="994" y="402" width="108" height="154" fill="#f4f1cf"/>
+  </g>
+  <text x="267" y="484" text-anchor="middle" font-size="27" font-weight="900" fill="#ffffff">研修室50</text>
+  <text x="267" y="518" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">✦ 使用</text>
+  <g text-anchor="middle" fill="#171740" font-size="17">
+    <text x="395" y="498">研修室30</text>
+    <text x="534" y="498" font-size="19">小　研　修　室</text>
+    <text x="673" y="498">クラフト室</text>
+    <text x="788" y="498">こどもの部屋</text>
+    <text x="919" y="518" font-size="15" fill="#55587a">市民活動ルーム</text>
+    <text x="1048" y="488">平和資料室</text>
+  </g>
+
+  <!-- routes from entrance -->
+  <g fill="none" stroke="#c0392b" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round">
+    <path d="M240 382 V409 H267 V424"/>
+    <path d="M240 340 V250 H703 V238"/>
+  </g>
+  <circle cx="240" cy="382" r="7" fill="#c0392b"/>
+  <circle cx="267" cy="424" r="7" fill="#c0392b"/>
+  <circle cx="703" cy="238" r="7" fill="#c0392b"/>
+
+</svg>
+      </div>
+      <p class="map-note">地図は部屋の位置関係を示す略図です。縮尺や形状は実際とは異なります。</p>
+    </div>
+  </section>
+
+
+  <section id="seats">
+    <h2><span class="diamond">✦</span>1st Round 座席表</h2>
+    <div class="card seats">
+      <p>1st Roundは<strong>指定席</strong>です。ご自身の番号の座席に着席してください。</p>
+      <div class="seat-room">
+        <h3>研修室50 座席表</h3>
+        <p class="seat-count">参加者数：32名</p>
+        <div class="stage">舞台</div>
+        <div class="seat-grid" role="table" aria-label="研修室50座席表">
+          <div class="seat-corner"></div><div class="seat-col">A</div><div class="seat-col">B</div><div class="seat-col">C</div>
+          <div class="seat-rowlabel">1列目</div>
+          <div class="seat-group"><span class="seat">1</span><span class="seat">2</span><span class="seat">3</span></div>
+          <div class="seat-group"><span class="seat">4</span><span class="seat">6</span><span class="seat">7</span></div>
+          <div class="seat-group"><span class="seat">8</span><span class="seat">9</span><span class="seat">10</span></div>
+          <div class="seat-rowlabel">2列目</div>
+          <div class="seat-group"><span class="seat">11</span><span class="seat">12</span><span class="seat">13</span></div>
+          <div class="seat-group"><span class="seat">14</span><span class="seat">15</span><span class="seat">16</span></div>
+          <div class="seat-group"><span class="seat">17</span><span class="seat">18</span><span class="seat">19</span></div>
+          <div class="seat-rowlabel">3列目</div>
+          <div class="seat-group"><span class="seat">20</span><span class="seat">21</span><span class="seat">22</span></div>
+          <div class="seat-group"><span class="seat">23</span><span class="seat">24</span><span class="seat">25</span></div>
+          <div class="seat-group"><span class="seat">27</span><span class="seat empty" aria-label="空席"></span><span class="seat">29</span></div>
+          <div class="seat-rowlabel">4列目</div>
+          <div class="seat-group"><span class="seat">30</span><span class="seat empty" aria-label="空席"></span><span class="seat">31</span></div>
+          <div class="seat-group"><span class="seat">32</span><span class="seat empty" aria-label="空席"></span><span class="seat">33</span></div>
+          <div class="seat-group"><span class="seat">34</span><span class="seat empty" aria-label="空席"></span><span class="seat">35</span></div>
+        </div>
+      </div>
+      <div class="seat-room">
+        <h3>中研修室 座席表</h3>
+        <p class="seat-count">参加者数：32名</p>
+        <div class="stage">舞台</div>
+        <div class="seat-grid" role="table" aria-label="中研修室座席表">
+          <div class="seat-corner"></div><div class="seat-col">A</div><div class="seat-col">B</div><div class="seat-col">C</div>
+          <div class="seat-rowlabel">1列目</div>
+          <div class="seat-group"><span class="seat">37</span><span class="seat">38</span><span class="seat">39</span></div>
+          <div class="seat-group"><span class="seat">40</span><span class="seat">43</span><span class="seat">44</span></div>
+          <div class="seat-group"><span class="seat">45</span><span class="seat">48</span><span class="seat">49</span></div>
+          <div class="seat-rowlabel">2列目</div>
+          <div class="seat-group"><span class="seat">50</span><span class="seat">52</span><span class="seat">53</span></div>
+          <div class="seat-group"><span class="seat">54</span><span class="seat">55</span><span class="seat">57</span></div>
+          <div class="seat-group"><span class="seat">58</span><span class="seat">60</span><span class="seat">63</span></div>
+          <div class="seat-rowlabel">3列目</div>
+          <div class="seat-group"><span class="seat">65</span><span class="seat">66</span><span class="seat">67</span></div>
+          <div class="seat-group"><span class="seat">69</span><span class="seat">70</span><span class="seat">72</span></div>
+          <div class="seat-group"><span class="seat">74</span><span class="seat empty" aria-label="空席"></span><span class="seat">75</span></div>
+          <div class="seat-rowlabel">4列目</div>
+          <div class="seat-group"><span class="seat">76</span><span class="seat empty" aria-label="空席"></span><span class="seat">77</span></div>
+          <div class="seat-group"><span class="seat">78</span><span class="seat empty" aria-label="空席"></span><span class="seat">80</span></div>
+          <div class="seat-group"><span class="seat">81</span><span class="seat empty" aria-label="空席"></span><span class="seat">82</span></div>
+        </div>
+      </div>
+      <p class="seat-legend"><span class="legend-seat"></span>参加者の座席　<span class="legend-empty"></span>空席</p>
+    </div>
+  </section>
+
+
+  <section id="entries">
+    <h2><span class="diamond">✦</span>エントリーリスト</h2>
+    <div class="card entries">
+      <p>エントリーナンバーは座席表の番号と対応しています。</p>
+      <details class="entry-details">
+        <summary>エントリーリストを開く（64名）</summary>
+      <input type="search" id="entry-search" placeholder="ハンドルネーム・所属で検索" aria-label="エントリーリスト検索">
+      <div class="entry-table-wrap">
+        <table class="entry-table">
+          <thead><tr><th>No.</th><th>ハンドルネーム</th><th>所属</th><th>意気込み</th></tr></thead>
+          <tbody>
+          <tr><td class="entry-no">1</td><td class="entry-name">のむ</td><td>岐阜高1年</td><td>頑張ります</td></tr>
+          <tr><td class="entry-no">2</td><td class="entry-name">RiddLe</td><td>岐阜高2年</td><td>がむばる</td></tr>
+          <tr><td class="entry-no">3</td><td class="entry-name">アッサム紅茶</td><td>一宮高2年</td><td>岐阜は交通費が安くて助かる</td></tr>
+          <tr><td class="entry-no">4</td><td class="entry-name">ボルケーノ</td><td>愛知総合工科高3年</td><td>今日の夜ご飯はお好み焼き</td></tr>
+          <tr><td class="entry-no">6</td><td class="entry-name">丿乀</td><td>江南高2年</td><td>がんばります！</td></tr>
+          <tr><td class="entry-no">7</td><td class="entry-name">霧狐</td><td>四日市高1年</td><td>狐の魔法で化かします🦊</td></tr>
+          <tr><td class="entry-no">8</td><td class="entry-name">クロード</td><td>旭丘高1年</td><td>がんばるぞい</td></tr>
+          <tr><td class="entry-no">9</td><td class="entry-name">未</td><td>瑞陵高2年</td><td></td></tr>
+          <tr><td class="entry-no">10</td><td class="entry-name">といろ</td><td>洛北高2年</td><td></td></tr>
+          <tr><td class="entry-no">11</td><td class="entry-name">海月</td><td>愛知総合工科高1年</td><td>頑張る</td></tr>
+          <tr><td class="entry-no">12</td><td class="entry-name">しょーぬず</td><td>瑞陵高2年</td><td></td></tr>
+          <tr><td class="entry-no">13</td><td class="entry-name">セミ岡コロ夫</td><td>菊里高2年</td><td>真の魔法使いは俺だ</td></tr>
+          <tr><td class="entry-no">14</td><td class="entry-name">半直線</td><td>横須賀高2年</td><td></td></tr>
+          <tr><td class="entry-no">15</td><td class="entry-name">ななわだ</td><td>菊里高2年</td><td>／人◕ ‿‿   ‿‿  ◕人＼&lt;僕と契約して魔法少女になってよ</td></tr>
+          <tr><td class="entry-no">16</td><td class="entry-name">すいぼ</td><td>四日市高1年</td><td>魔法使えるようになるために来ました</td></tr>
+          <tr><td class="entry-no">17</td><td class="entry-name">ひすい</td><td>菊里高1年</td><td>がんばる</td></tr>
+          <tr><td class="entry-no">18</td><td class="entry-name">雨</td><td>岐阜高2年</td><td>岐阜の魔法使いになります</td></tr>
+          <tr><td class="entry-no">19</td><td class="entry-name">煌煌</td><td>四日市高1年</td><td>頑張ります！</td></tr>
+          <tr><td class="entry-no">20</td><td class="entry-name">しげ。</td><td>岐阜高校2年</td><td>頑張ります！</td></tr>
+          <tr><td class="entry-no">21</td><td class="entry-name">けいせん</td><td>向陽高2年</td><td>がんばるます</td></tr>
+          <tr><td class="entry-no">22</td><td class="entry-name">yamatar</td><td>滝中3年</td><td>対戦よろしくお願いします</td></tr>
+          <tr><td class="entry-no">23</td><td class="entry-name">Kawa</td><td>伊勢高1年</td><td>頑張ります！！！！！！！！！！</td></tr>
+          <tr><td class="entry-no">24</td><td class="entry-name">プロレタリアート</td><td>岐阜高1年</td><td>お手柔らかにお願いします</td></tr>
+          <tr><td class="entry-no">25</td><td class="entry-name">CC</td><td>高田高1年</td><td>頑張ります</td></tr>
+          <tr><td class="entry-no">27</td><td class="entry-name">hope</td><td>江南高2年</td><td>聖地ハートフルスクエア</td></tr>
+          <tr><td class="entry-no">29</td><td class="entry-name">スカーレット</td><td>長田高2年</td><td>午後ティー壇上に持っていきたい</td></tr>
+          <tr><td class="entry-no">30</td><td class="entry-name">はな</td><td>岐阜高1年</td><td>頑張ります！</td></tr>
+          <tr><td class="entry-no">31</td><td class="entry-name">FEL</td><td>瑞陵高2年</td><td>マジック</td></tr>
+          <tr><td class="entry-no">32</td><td class="entry-name">れてぃあ</td><td>瑞陵高2年</td><td></td></tr>
+          <tr><td class="entry-no">33</td><td class="entry-name">あまおう</td><td>瑞陵高1年</td><td>フレッシュに勝ちたい</td></tr>
+          <tr><td class="entry-no">34</td><td class="entry-name">幻六猫</td><td>非公開高1年</td><td>最近マジック・ザ・ギャザリングが初音ミクとコラボしたらしいですね</td></tr>
+          <tr><td class="entry-no">35</td><td class="entry-name">Ichi</td><td>小石川中等5年</td><td>今年は連戦します</td></tr>
+          <tr><td class="entry-no">37</td><td class="entry-name">Raphael</td><td>瑞陵高1年</td><td>できるだけドーパミンが出るように頑張ります</td></tr>
+          <tr><td class="entry-no">38</td><td class="entry-name">合羽</td><td>岐阜高1年</td><td>がんばります</td></tr>
+          <tr><td class="entry-no">39</td><td class="entry-name">甘数魚</td><td>四日市高2年</td><td>頑張り侍</td></tr>
+          <tr><td class="entry-no">40</td><td class="entry-name">如月</td><td>松本深志高2年</td><td>がんばるます</td></tr>
+          <tr><td class="entry-no">43</td><td class="entry-name">円安ドル高</td><td>東海高2年</td><td>我々は宇宙人</td></tr>
+          <tr><td class="entry-no">44</td><td class="entry-name">夜読堂</td><td>向陽高1年</td><td>がんばります</td></tr>
+          <tr><td class="entry-no">45</td><td class="entry-name">だいけい</td><td>江南高1年</td><td>精一杯頑張ります！</td></tr>
+          <tr><td class="entry-no">48</td><td class="entry-name">円卓</td><td>灘高2年</td><td></td></tr>
+          <tr><td class="entry-no">49</td><td class="entry-name">mol</td><td>灘中3年</td><td></td></tr>
+          <tr><td class="entry-no">50</td><td class="entry-name">黒音</td><td>岐阜高2年</td><td>頑張ります</td></tr>
+          <tr><td class="entry-no">52</td><td class="entry-name">おお鷹</td><td>江南高1年</td><td>いい成績目指して頑張ります！</td></tr>
+          <tr><td class="entry-no">53</td><td class="entry-name">アコンカグア</td><td>東大寺学園中3年</td><td>遠征</td></tr>
+          <tr><td class="entry-no">54</td><td class="entry-name">いらかんでぃあ</td><td>瑞陵高2年</td><td>インド人を右に！</td></tr>
+          <tr><td class="entry-no">55</td><td class="entry-name">シャラン</td><td>北野高1年</td><td>押す</td></tr>
+          <tr><td class="entry-no">57</td><td class="entry-name">だいふく</td><td>一宮高校1年</td><td>めめんともりの精神(補習は見なかったことにします)</td></tr>
+          <tr><td class="entry-no">58</td><td class="entry-name">Daibon</td><td>渋谷幕張高1年</td><td>武者修行行くぜ!!!!!</td></tr>
+          <tr><td class="entry-no">60</td><td class="entry-name">グランダルシュ</td><td>沼津東高2年</td><td>あばだけばだぶだばら</td></tr>
+          <tr><td class="entry-no">63</td><td class="entry-name">ろくぼく</td><td>総合工科高1年</td><td>🪜🪜</td></tr>
+          <tr><td class="entry-no">65</td><td class="entry-name">かのん</td><td>南山中1年</td><td>一問でも押せるように頑張ります‼︎</td></tr>
+          <tr><td class="entry-no">66</td><td class="entry-name">ちぎり</td><td>南山中1年</td><td>眠い(( _ _ ))..zzzZZよろしくお願いします</td></tr>
+          <tr><td class="entry-no">67</td><td class="entry-name">蒼天</td><td>東大寺学園中3年</td><td>【急募】作問と座学の両立　がんばるます</td></tr>
+          <tr><td class="entry-no">69</td><td class="entry-name">Lanac</td><td>岐阜高1年</td><td>見学ではなく参加をします</td></tr>
+          <tr><td class="entry-no">70</td><td class="entry-name">ダブルA</td><td>旭丘高1年</td><td>頑張ります！</td></tr>
+          <tr><td class="entry-no">72</td><td class="entry-name">クローバー</td><td>千種高1年</td><td></td></tr>
+          <tr><td class="entry-no">74</td><td class="entry-name">ゆうやけ</td><td>鶯谷高1年</td><td>全力で楽しみ、全力で頑張ります！</td></tr>
+          <tr><td class="entry-no">75</td><td class="entry-name">やよいあ</td><td>四日市高1年</td><td>早速0R敗退の可能性あり</td></tr>
+          <tr><td class="entry-no">76</td><td class="entry-name">のみり</td><td>四日市高2年</td><td>がんばる</td></tr>
+          <tr><td class="entry-no">77</td><td class="entry-name">アヌビス</td><td>非公開高2年</td><td>初めてなんで楽しみです！</td></tr>
+          <tr><td class="entry-no">78</td><td class="entry-name">どらやき</td><td>非公開高2年</td><td>頑張る</td></tr>
+          <tr><td class="entry-no">80</td><td class="entry-name">momo</td><td>非公開高2年</td><td>奇跡も、魔法も、あるんだよ</td></tr>
+          <tr><td class="entry-no">81</td><td class="entry-name">３鳴き</td><td>江南高1年</td><td>結果残したい</td></tr>
+          <tr><td class="entry-no">82</td><td class="entry-name">蒼井</td><td>東海高1年</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      </details>
+    </div>
+  </section>
+<script>
+(function(){
+  var input=document.getElementById('entry-search');
+  var rows=document.querySelectorAll('.entry-table tbody tr');
+  input.addEventListener('input',function(){
+    var q=input.value.trim().toLowerCase();
+    rows.forEach(function(r){ r.style.display = r.textContent.toLowerCase().indexOf(q)>=0 ? '' : 'none'; });
+  });
+})();
+</script>
+
+  <section id="timetable">
+    <h2><span class="diamond">✦</span>タイムテーブル</h2>
+    <div class="card timetable">
+      <ol>
+        <li><time datetime="10:00">10:00</time><span class="dot" aria-hidden="true">✦</span><span class="event">開場</span></li>
+        <li><time datetime="10:30">10:30</time><span class="dot" aria-hidden="true">✦</span><span class="event">1st Round開始</span></li>
+        <li><time datetime="11:00">11:00</time><span class="dot" aria-hidden="true">✦</span><span class="event">昼休憩</span></li>
+        <li><time datetime="13:00">13:00</time><span class="dot" aria-hidden="true">✦</span><span class="event">ターンオーバー</span></li>
+        <li><time datetime="18:00">18:00</time><span class="dot" aria-hidden="true">✦</span><span class="event">終了</span></li>
+      </ol>
+      <p class="note">時間は前後する可能性があります。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-title">魔法杯</p>
+    <p>2026年12月28日（月）／ 岐阜市 ハートフルスクエアーG</p>
+    <p>
+      <a href="https://x.com/magiccup_q" target="_blank" rel="noopener">公式X（@magiccup_q）</a>
+      ・
+      <a href="https://drive.google.com/file/d/1Mn8bHRbbPuyE4JqE5h658RJtIIKGHEoP/view?usp=drivesdk" target="_blank" rel="noopener">企画書（PDF）</a>
+    </p>
+    <p>キャンセルのご連絡は公式XのDMまでお願いします。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var el = document.getElementById('countdown');
+  if(!el) return;
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var day = new Date(2026, 11, 28); // 2026-12-28
+  var diff = Math.round((day - today) / 86400000);
+  if(diff > 1) el.textContent = '開催まであと ' + diff + ' 日';
+  else if(diff === 1) el.textContent = '明日開催です';
+  else if(diff === 0) el.textContent = '本日開催です';
+  else el.textContent = '2026年12月28日（月）開催';
+})();
+</script>
+</body>
+</html>
